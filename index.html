@@ -224,6 +224,7 @@ body.fs-open{overflow:hidden}
           <tr><td><code>A-+A~</code></td><td>A tie: one note held for both lengths added together (here 2½ beats)</td></tr>
           <tr><td><code>G+ | G--</code></td><td>A tie over a bar line: the note is held on into the next bar (here 1 beat, then 3 more)</td></tr>
           <tr><td><code>F.~ A~~</code></td><td>A dotted quick note (¾ beat) then a very quick note (¼ beat)</td></tr>
+          <tr><td><code>F#~^ G~^ A~^</code></td><td>A triplet: three quick notes in the time of two (one beat), with a small 3 over them. Add <code>^</code> to each note</td></tr>
           <tr><td><code>F#</code> <code>Bb</code></td><td>Black keys (sharps and flats). Triangles in the middle C octave and the lowest one, squares in the other two</td></tr>
           <tr><td><code>r</code></td><td>A rest (a gap)</td></tr>
           <tr><td><code>|</code></td><td>Bar line</td></tr>
@@ -357,12 +358,17 @@ body.fs-open{overflow:hidden}
     {name: "The Bear Went Over the Mountain", bpm: 120, notes: "C~ | E E~ E~ D~ E~ | F. E E~ | D D~ D~ C~ D~ | E. C C~ | E E~ E~ D~ E~\nF. A A~ | G G~ F D~ | C. r E~ | G G~ A A~ | G. r E~\nG G~ A A~ | G. r C~ | E E~ E~ D~ E~ | F. E E~ | D D~ D~ C~ D~\nE. C C~ | E E~ E~ D~ E~ | F. A A~ | G G~ F D~ | C. r r~", lh: "r~ | C,-- | F,. C,. | G,,-- | C,-- | C,--\nF,-- | G,,-- | C,-- | C,. F,. | C,--\nC,. F,. | C,-- | C,-- | F,. C,. | G,,--\nC,-- | C,-- | F,-- | G,,-- | C,--", lyrics: "The bear went o-ver the moun-tain, the bear went o-ver the moun-tain, the bear went o-ver the\nmoun-tain, to see what he could see. To see what he could see, to\nsee what he could see. The bear went o-ver the moun-tain, the bear went o-ver the\nmoun-tain, the bear went o-ver the moun-tain, to see what he could see."},
     {name: "The Can Can (Offenbach)", bpm: 120, notes: "C- | D~ F~ E~ D~ | G G | G~ A~ E~ F~ | D D | D~ F~ E~ D~\nC~ C'~ B~ A~ | G~ F~ E~ D~ | C- | D~ F~ E~ D~ | G G | G~ A~ E~ F~ | D D\nD~ F~ E~ D~ | C~ G~ D~ E~ | C C | C- | D~ F~ E~ D~ | G G | G~ A~ E~ F~\nD D | D~ F~ E~ D~ | C~ C'~ B~ A~ | G~ F~ E~ D~ | C- | D~ F~ E~ D~ | G G\nG~ A~ E~ F~ | D D | D~ F~ E~ D~ | C~ G~ D~ E~ | C C", lh: "C,- | G,,- | C,- | C,- | G,,- | G,,-\nC,- | C,- | C,- | G,,- | C,- | C,- | G,,-\nG,,- | C, G,, | C,- | C, E, | B,, F, | C, E, | C, E,\nB,, F, | B,, F, | C,- | C,- | C, E, | B,, F, | C, E,\nC, E, | B,, F, | B,, F, | C, G,, | C, C,", lyrics: ""},
     {name: "The Entertainer (Scott Joplin)", bpm: 100, notes: "D~ D#~ | E~ C' E~ C' E~ C'~+ | C'- r~ C'~ D'~ D#'~\nE'~ C'~ D'~ E'~+E'~ B~ D' | C'- r D~ D#~\nE~ C' E~ C' E~ C'~+ | C'- r A~ G~\nF#~ A~ C'~ E'~+E'~ D'~ C'~ A~ | D'- r D~ D#~\nE~ C' E~ C' E~ C'~+ | C'- r~ C'~ D'~ D#'~\nE'~ C'~ D'~ E'~+E'~ B~ D' | C'- r-", lh: "r | C,--- | C,---\nG,,--- | C,---\nC,--- | C,---\nD,--- | G,,---\nC,--- | C,---\nG,,--- | C,---", lyrics: ""},
+    {name:"Military Polonaise (Chopin, easy)",bpm:126,notes:"G. D~ D. D~ | E~ F#~ G~ A~ B. G~ | G F#~^ G~^ A~^ G D | B. G~ G. G~\nA~ B~ C'~ D'~ E'. D'~ | D' F#~^ G~^ A~^ G D | B. F#~ F# F# | G#~ A#~ B~ C#'~ D#'. B~\nB. B~ B B | B A A B | D' C'~ B~ A A~ B~ | A- G-",
+     lh:"G,- G,- | G,- G,- | G, F#,~^ G,~^ A,~^ G, D, | G,- G,-\nG,- G,- | G, F#,~^ G,~^ A,~^ G, D, | D#,- D,- | C#,- B,,-\nD#,- D,- | C,- C,- | D,- D,- | F#,- G,-",lyrics:""},
     {name:"Row, Row, Row Your Boat",notes:"C- C- C D E-\nE D E F G---\nC' C' C' G G G E E E C C C\nG F E D C---",
      lyrics:"Row row row your boat\ngent-ly down the stream\nmer-ri-ly mer-ri-ly mer-ri-ly mer-ri-ly\nlife is but a dream"},
     {name:"Frère Jacques",notes:"C D E C\nC D E C\nE F G-\nE F G-\nG A G F E C\nG A G F E C\nC G, C-\nC G, C-",
      lyrics:"Frè-re Jac-ques\nFrè-re Jac-ques\ndor-mez vous\ndor-mez vous\nson-nez les ma-ti-nes\nson-nez les ma-ti-nes\nding dang dong\nding dang dong"},
     {name:"Jingle Bells (chorus)",notes:"E E E- E E E-\nE G C D E---\nF F F F F E E E E\nD D E D- G-\nE E E- E E E-\nE G C D E---\nF F F F F E E E E\nG G F D C---",
-     lyrics:"Jin-gle bells jin-gle bells\njin-gle all the way\noh what fun it is to ride in a\none horse o-pen sleigh\njin-gle bells jin-gle bells\njin-gle all the way\noh what fun it is to ride in a\none horse o-pen sleigh"}
+     lyrics:"Jin-gle bells jin-gle bells\njin-gle all the way\noh what fun it is to ride in a\none horse o-pen sleigh\njin-gle bells jin-gle bells\njin-gle all the way\noh what fun it is to ride in a\none horse o-pen sleigh"},
+    {name:"Red River Valley",bpm:120,notes:"G C' | E'- E' E' | E'- D' E' | D' C'--+ | C'- G C'\nE'- C' E' | G'- F' E' | D'---+ | D'- G' F'\nE'- E' D' | C'- D' E' | G' F'--+ | F'- B A\nG- B C' | D'- E' D' | C'---+ | C'- G C'\nE'- E' E' | E'- D' E' | D' C'--+ | C'- G C'\nE'- C' E' | G'- F' E' | D'---+ | D'- G' F'\nE'- E' D' | C'- D' E' | G' F'--+ | F'- B A\nG- B C' | D'- E' D' | C'---+ | C'-",
+     lh:"r- | C,--- | G,,--- | C,--- | C,---\nC,--- | C,--- | G,,--- | G,,---\nC,--- | C,--- | F,--- | F,---\nG,,--- | G,,--- | C,--- | C,---\nC,--- | G,,--- | C,--- | C,---\nC,--- | C,--- | G,,--- | G,,---\nC,--- | C,--- | F,--- | F,---\nG,,--- | G,,--- | C,--- | C,-",
+     lyrics:"From this val-ley they say you are go-ing, We will\nmiss your bright eyes and sweet smile, for they\nsay you are tak-ing the sun-shine That has\nbright-ened our path-ways a-while. Come and\nsit by my side if you love me, Do not\nhast-en to bid me a-dieu. Just re-\nmem-ber the Red Ri-ver Val-ley And the\ncow-boy who loved you so true."}
   ];
   function lyricTokens(txt){
     const out=[];
@@ -376,7 +382,10 @@ body.fs-open{overflow:hidden}
     return out.map(t=>t==="_"?"":t);
   }
 
-  function dur(dashes,dot,quick){return (1+dashes.length)*(dot?1.5:1)*Math.pow(0.5,quick.length)}
+  // a trailing ^ makes a triplet note (two thirds of its length), e.g. F#~^ G~^ A~^ fill one beat
+  function dur(dashes,dot,quick,trip){return (1+dashes.length)*(dot?1.5:1)*Math.pow(0.5,quick.length)*(trip?2/3:1)}
+  // round beat times so triplets (thirds of a beat) still land exactly on the beat
+  function RT(x){return Math.round(x*1e6)/1e6}
   function parse(txt){
     const lines=[[]];const bad=[];let tieOn=null;
     const src=txt.replace(/\r/g,"").replace(/\/\s*\n/g,"\n").replace(/\n/g," / ").replace(/\//g," / ").replace(/\|/g," | ");
@@ -384,8 +393,8 @@ body.fs-open{overflow:hidden}
       const cur=lines[lines.length-1];
       if(tok==="/"){ lines.push([]); return; }
       if(tok==="|"){ cur.push({type:"bar"}); if(tieOn) tieOn.barSeen=true; return; }
-      let m=tok.match(/^[rR_](-*)(\.?)(~*)$/);
-      if(m){ cur.push({type:"rest",beats:dur(m[1],m[2],m[3])}); return; }
+      let m=tok.match(/^[rR_](-*)(\.?)(~*)(\^?)$/);
+      if(m){ cur.push({type:"rest",beats:dur(m[1],m[2],m[3],m[4]),trip:!!m[4]}); return; }
       // a trailing * marks a melody note that the left hand plays
       // (** means the right hand holds its previous note through it instead of resting)
       const hold=tok.length>2&&tok.endsWith("**"), lhMel=hold||(tok.length>1&&tok.endsWith("*"));
@@ -394,7 +403,7 @@ body.fs-open{overflow:hidden}
       const tieNext=tok.length>1&&tok.endsWith("+");
       if(tieNext) tok=tok.slice(0,-1);
       // "+" ties notes of the same pitch into one held note, e.g. A-+A~ is 2½ beats
-      const parts=tok.split("+").map(t=>t.match(/^([A-Ga-g])([#b]?)(['’,]*)(-*)(\.?)(~*)$/));
+      const parts=tok.split("+").map(t=>t.match(/^([A-Ga-g])([#b]?)(['’,]*)(-*)(\.?)(~*)(\^?)$/));
       if(parts.some(x=>!x)){ bad.push(tok); return; }
       const pitch=x=>{const o=(x[3].match(/['’]/g)||[]).length-(x[3].match(/,/g)||[]).length;return 60+12*o+BASE[x[1].toUpperCase()]+(x[2]==="#"?1:x[2]==="b"?-1:0)};
       m=parts[0];
@@ -402,12 +411,12 @@ body.fs-open{overflow:hidden}
       if(parts.some(x=>pitch(x)!==midi)){ bad.push(tok); return; }
       const L=m[1].toUpperCase(), acc=m[2];
       const oct=(m[3].match(/['’]/g)||[]).length-(m[3].match(/,/g)||[]).length;
-      const beats=parts.reduce((t,x)=>t+dur(x[4],x[5],x[6]),0);
+      const beats=parts.reduce((t,x)=>t+dur(x[4],x[5],x[6],x[7]),0), trip=parts.some(x=>!!x[7]);
       if(tieOn&&tieOn.barSeen&&tieOn.midi===midi&&lines[lines.length-1]===tieOn.line){
         // the second half of a note tied over the bar line: the first note simply lasts longer
         const n=tieOn.n;n.cross=n.beats;n.beats+=beats;tieOn=tieNext?{n,midi,line:cur,barSeen:false}:null;return;
       }
-      const note={type:"note",L,acc,oct,midi,lhMel,hold,beats};
+      const note={type:"note",L,acc,oct,midi,lhMel,hold,beats,trip};
       cur.push(note);
       tieOn=tieNext?{n:note,midi,line:cur,barSeen:false}:null;
     });
@@ -524,7 +533,7 @@ body.fs-open{overflow:hidden}
     let b=0,k=0,crossAt=null;const ev=[],bars=[];
     (line||[]).forEach(n=>{
       if(n.type==="bar"){bars.push(equal?k:(crossAt!==null?crossAt:b));crossAt=null;return;}
-      ev.push({n,start:b,p:equal?k:b,len:equal?1:n.beats}); crossAt=n.cross!=null?b+n.cross:null; b+=n.beats; k+=1;
+      const nb=RT(b+n.beats); ev.push({n,start:b,p:equal?k:b,len:equal?1:nb-b}); crossAt=n.cross!=null?RT(b+n.cross):null; b=nb; k+=1;
     });
     return {ev,bars,len:equal?k:b,real:b};
   }
@@ -541,7 +550,7 @@ body.fs-open{overflow:hidden}
     const systems=[];
     for(let i=0;i<Math.max(R.lines.length,L.lines.length);i++){
       const rh=timeline(R.lines[i],false), lh=timeline(L.lines[i],false), len=Math.max(rh.len,lh.len), realLen=Math.max(rh.real,lh.real);
-      [rh,lh].forEach(t=>t.ev.forEach(e=>e.parts=e.n.cross!=null?splitDur(e.n.cross).concat(splitDur(e.n.beats-e.n.cross)):splitDur(e.n.beats)));
+      [rh,lh].forEach(t=>t.ev.forEach(e=>e.parts=e.n.cross!=null?splitDur(e.n.cross).concat(splitDur(e.n.beats-e.n.cross)):e.n.trip?splitTrip(e.n.beats):splitDur(e.n.beats)));
       if(!len) continue;
       const bars=[...new Set(rh.bars.concat(lh.bars))].filter(b=>b>0&&b<len).sort((a,b)=>a-b);
       systems.push({rh,lh,len,realLen,bars});
@@ -617,12 +626,14 @@ body.fs-open{overflow:hidden}
   const DURS=[[4,4,false],[3,2,true],[2,2,false],[1.5,1,true],[1,1,false],[0.75,0.5,true],[0.5,0.5,false],[0.375,0.25,true],[0.25,0.25,false],[0.125,0.125,false]];
   // other lengths (like 2½ beats) are written as several shapes joined by ties
   function splitDur(b){const out=[];let left=b,guard=0;while(left>1e-6&&guard++<24){const d=DURS.find(x=>x[0]<=left+1e-6)||DURS[DURS.length-1];out.push({dur:d[0],base:d[1],dot:d[2]});left-=d[0];}return out;}
+  // a triplet note is drawn as the note it would be without the triplet, with a small 3 over its group
+  function splitTrip(b){return splitDur(RT(b*1.5)).map(p=>({dur:p.dur*2/3,base:p.base,dot:p.dot,trip:true}));}
   // the most common bar length gives the time signature (4 if the tune has no bar lines)
   function timeSigOf(lines){
     const c={};
     lines.forEach(l=>{ if(!l.some(x=>x.type==="bar")) return; let t=0;
       let carry=0;
-      l.forEach(x=>{ if(x.type==="bar"){ if(t>0) c[t]=(c[t]||0)+1; t=carry; carry=0; } else if(x.cross!=null){ t+=x.cross; carry=x.beats-x.cross; } else t+=x.beats; }); if(t>0) c[t]=(c[t]||0)+1; });
+      l.forEach(x=>{ if(x.type==="bar"){ if(t>0) c[RT(t)]=(c[RT(t)]||0)+1; t=carry; carry=0; } else if(x.cross!=null){ t+=x.cross; carry=x.beats-x.cross; } else t+=x.beats; }); if(t>0) c[RT(t)]=(c[RT(t)]||0)+1; });
     const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
     const n=best?+best[0]:4; return Number.isInteger(n)&&n>0&&n<=12?n:4;
   }
@@ -632,18 +643,18 @@ body.fs-open{overflow:hidden}
     const ev=sys.rh.ev.concat(sys.lh.ev);
     // every written shape (including the tied parts of a long note) gets its own column
     const starts=ev.flatMap(e=>{let t=e.p;return (e.parts||[{dur:e.len}]).map(pt=>{const s0=t;t+=pt.dur;return s0;});});
-    const onsets=new Set(starts);
-    const times=[...new Set(ev.flatMap(e=>[e.p,e.p+e.len]).concat(starts,sys.bars,[0,sys.len]))].sort((a,b)=>a-b);
+    const onsets=new Set(starts.map(RT));
+    const times=[...new Set(ev.flatMap(e=>[e.p,e.p+e.len]).concat(starts,sys.bars,[0,sys.len]).map(RT))].sort((a,b)=>a-b);
     const at=new Map();let x=0;
     times.forEach((t,i)=>{at.set(t,x);if(i<times.length-1){const dt=times[i+1]-t;x+=Math.max(dt*g.u,onsets.has(t)?g.u:0);}});
-    return t=>at.get(t);
+    return t=>at.get(RT(t));
   }
   // split a long line where neither hand is holding a note, preferring bar lines
   function chunks(sys,g,avail){
     const pos=posFn(sys,g);
     const spans=sys.rh.ev.concat(sys.lh.ev);
-    const ok=b=>!spans.some(e=>e.p<b&&b<e.p+e.len);
-    const cands=[...new Set(spans.flatMap(e=>[e.p,e.p+e.len]).concat(sys.bars,[sys.len]))]
+    const ok=b=>!spans.some(e=>e.p<b-1e-6&&b<e.p+e.len-1e-6);
+    const cands=[...new Set(spans.flatMap(e=>[e.p,e.p+e.len]).concat(sys.bars,[sys.len]).map(RT))]
       .filter(b=>b>0&&b<=sys.len&&ok(b)).sort((a,b)=>a-b);
     const width=(a,b)=>g.label+pos(b)-pos(a)-g.gap+sys.bars.filter(x=>x>a&&x<b).length*g.barW;
     const out=[];let a=0;
@@ -664,7 +675,7 @@ body.fs-open{overflow:hidden}
     const inner=sys.bars.filter(x=>x>ch.a&&x<ch.b);
     const pos=posFn(sys,g);
     const xOf=b=>g.label+pos(b)-pos(ch.a)+inner.filter(x=>x<=b).length*g.barW;
-    const wOf=e=>pos(e.p+e.len)-pos(e.p)-g.gap+inner.filter(x=>x>e.p&&x<e.p+e.len).length*g.barW;
+    const wOf=e=>pos(e.p+e.len)-pos(e.p)-g.gap+inner.filter(x=>x>e.p+1e-6&&x<e.p+e.len-1e-6).length*g.barW;
     const pick=tl=>tl.ev.filter(e=>e.p>=ch.a&&e.p<ch.b).map(e=>({n:e.n,e,x:xOf(e.p),w:wOf(e)}));
     return {rh:pick(sys.rh),lh:pick(sys.lh),bars:inner.map(b=>xOf(b)-g.barW*0.5),xOf,width:xOf(ch.b),end:ch.b>=sys.len};
   }
@@ -776,6 +787,7 @@ body.fs-open{overflow:hidden}
       const L=gr.list, t=S*0.5, sg=gr.dir>0?1:-1, by=gr.by, h=Math.max(1.2,S*0.11)/2;
       const bar=(xa,xb,yy)=>pr.push({k:"poly",pts:[[xa-h,yy],[xb+h,yy],[xb+h,yy+sg*t],[xa-h,yy+sg*t]],c:INK});
       bar(L[0].sx,L[L.length-1].sx,by);
+      if(L.every(q=>q.pt.trip)) pr.push({k:"text",x:(L[0].sx+L[L.length-1].sx)/2,y:by-sg*S*1.1,s:S*1.1,font:FONT,weight:700,fill:INK,anchor:"middle",str:"3"});
       const y2=by+sg*t*1.7;
       L.forEach((q,i)=>{
         if(q.pt.base>0.25) return;
@@ -974,7 +986,7 @@ body.fs-open{overflow:hidden}
   });
 
   // ---- moving the tune up or down: rewrites the notes in both hands ----
-  const NOTE_RE=/^([A-Ga-g])([#b]?)(['’,]*)(-*)(\.?)(~*)(\**)$/;
+  const NOTE_RE=/^([A-Ga-g])([#b]?)(['’,]*)(-*)(\.?)(~*)(\^?)(\**)$/;
   const FLAT_NAMES=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
   const LOW=36, HIGH=84; // the book's keyboard: two octaves below middle C up to the top C
   function tokMidi(m){const oct=(m[3].match(/['’]/g)||[]).length-(m[3].match(/,/g)||[]).length;return 60+12*oct+BASE[m[1].toUpperCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)}
@@ -1042,7 +1054,7 @@ body.fs-open{overflow:hidden}
   function transposeText(txt,spell){
     return txt.split(/(\s+|\||\/|\+)/).map(tok=>{
       const m=tok.match(NOTE_RE); if(!m) return tok;
-      return spell(m)+m[4]+m[5]+m[6]+m[7];
+      return spell(m)+m[4]+m[5]+m[6]+m[7]+m[8];
     }).join("");
   }
   function allMidis(){
