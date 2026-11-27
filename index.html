@@ -97,6 +97,10 @@ details.help code{font-family:var(--mono);background:var(--ground);padding:1px 5
 .fs-tune{font:600 .9rem var(--round);color:#23262E;background:#FFFFFF;border:1px solid #D8D2C4;border-radius:999px;padding:6px 12px;max-width:min(320px,100%);margin-right:auto}
 .fs-tune:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fs-key{align-self:center;font:600 .85rem var(--round);color:#6F6A60;margin-right:4px;white-space:nowrap}
+.fs-speed{display:inline-flex;gap:6px;align-items:center;font:600 .85rem var(--round);color:#6F6A60}
+.fs-speed output{min-width:3ch;text-align:center;font-variant-numeric:tabular-nums;color:#23262E}
+.sheet-wrap.fs .fs-speed .btn{background:#FFFFFF;color:#23262E;border-color:#D8D2C4}
+.speed-btns{display:flex;gap:6px;align-items:center}
 .fs-opt{display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--muted)}
 .fs-bar{display:none}
 .sheet-wrap.fs{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;
@@ -200,7 +204,8 @@ body.fs-open{overflow:hidden}
       <div class="row">
         <button class="btn primary" id="play" type="button">Play</button>
         <button class="btn" id="listen" type="button">Listen</button>
-        <label class="bpm">Speed <input type="range" id="bpm" min="50" max="160" value="96"> <output id="bpmOut">96</output></label>
+        <label class="bpm">Speed <input type="range" id="bpm" min="40" max="500" value="96"> <output id="bpmOut">96</output></label>
+        <span class="speed-btns"><button class="btn sm" id="slower" type="button">Slower</button><button class="btn sm" id="faster" type="button">Faster</button></span>
       </div>
       <div class="row"><span class="heard" id="heard" aria-live="polite"></span></div>
       <label class="fs-opt" style="font-weight:400"><input type="checkbox" id="lisDiag"> Show listening details (to help find out why it gets stuck)</label>
@@ -241,6 +246,7 @@ body.fs-open{overflow:hidden}
         <div class="fs-bar" id="fsBar">
           <select class="fs-tune" id="fsTune" aria-label="Choose a tune"></select>
           <button class="btn primary sm" id="fsPlay" type="button">Play</button>
+          <span class="fs-speed" id="fsSpeed" role="group" aria-label="Speed"><button class="btn sm" id="fsSlower" type="button" aria-label="Slower">Slower</button><output id="fsBpm" aria-live="polite">96</output><button class="btn sm" id="fsFaster" type="button" aria-label="Faster">Faster</button></span>
           <button class="btn sm" id="fsListen" type="button">Listen</button>
           <button class="btn sm" id="fsDiag" type="button" aria-pressed="false" title="Show what the page is hearing">Details</button>
           <span class="heard" id="fsHeard" aria-live="polite"></span>
@@ -254,7 +260,7 @@ body.fs-open{overflow:hidden}
         <div class="row sheet-tools">
           <label class="fs-opt"><input type="checkbox" id="autoListen" checked> Start listening when Play finishes</label>
           <label class="fs-opt"><input type="checkbox" id="earnPlay" checked> After Play, he plays the tune with Listen before Play works again</label>
-          <label class="fs-opt"><input type="checkbox" id="fsShowPlay" checked> Play button in full screen</label>
+          <label class="fs-opt"><input type="checkbox" id="fsShowPlay" checked> Play and speed buttons in full screen</label>
           <button class="btn sm" id="fsBtn" type="button">Full screen</button>
         </div>
         <div class="sheet xl" id="sheet"></div>
@@ -915,7 +921,7 @@ body.fs-open{overflow:hidden}
   let playBus=null;
   function stop(){
     if(playBus){try{playBus.gain.cancelScheduledValues(0);playBus.gain.setValueAtTime(0,ac.currentTime);playBus.disconnect();}catch(e){}playBus=null;}
-    timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".nt.on").forEach(e=>e.classList.remove("on"));playing=false;setPlayLabel("Play");}
+    timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".nt.on").forEach(e=>e.classList.remove("on"));playing=false;playEnd=null;setPlayLabel("Play");}
   function setPlayLabel(t){if(t==="Play"&&playLocked())t="Play 🔒";$("play").textContent=t;$("fsPlay").textContent=t;updatePlayUI();}
   $("play").addEventListener("click",async()=>{
     if(playing){stop();return;}
@@ -929,22 +935,51 @@ body.fs-open{overflow:hidden}
     if(!playing) return;
     const lead=performance.now()-lis.stoppedAt<3000?0.9:0.4;
     const lat=a?(a.outputLatency||a.baseLatency||0):0;
+    // when the tune has played to the end, start listening from the first note (Play never restarts by itself)
+    schedule(0,lead,lat,()=>{stop();if($("autoListen").checked){lis.idx=0;startListen(true);}});
+  });
+  // where playback is, in beats from the start of the tune, so a speed change can carry on from there
+  let playStartMs=0,playFrom=0,playSpb=1,playLead=0.1,playLat=0,playEnd=null;
+  function schedule(from,lead,lat,onEnd){
+    const a=audio();
     if(a){playBus=a.createGain();playBus.connect(a.destination);}
-    const spb=60/+$("bpm").value;let t0=lead;
+    const spb=60/+$("bpm").value;
+    playStartMs=performance.now();playFrom=from;playSpb=spb;playLead=lead;playLat=lat;playEnd=onEnd;
+    let t0=lead-from*spb;
     song.systems.forEach(sys=>{
       sys.rh.ev.concat(sys.lh.ev).forEach(({n,start})=>{
         if(n.type!=="note") return;
         const t=t0+start*spb, dur=n.beats*spb, el=n.el;
+        if(t<lead-1e-6) return; // already played before the speed changed
         tone(n.midi,t,dur*0.92,playBus);
         if(el){timers.push(setTimeout(()=>{el.classList.add("on");followNote(el);},(t+lat)*1000));
           timers.push(setTimeout(()=>el.classList.remove("on"),(t+lat+dur*0.85)*1000));}
       });
       t0+=sys.realLen*spb;
     });
-    // when the tune has played to the end, start listening from the first note (Play never restarts by itself)
-    timers.push(setTimeout(()=>{stop();if($("autoListen").checked){lis.idx=0;startListen(true);}},t0*1000+200));
-  });
-  $("bpm").addEventListener("input",e=>$("bpmOut").textContent=e.target.value);
+    timers.push(setTimeout(onEnd,t0*1000+200));
+  }
+  function playPos(){return playFrom+Math.max(0,(performance.now()-playStartMs)/1000-playLead)/playSpb}
+  // a speed change while playing: silence what was planned and carry on from the same note at the new speed
+  function restartAtNewSpeed(){
+    const pos=playPos();
+    if(playBus){try{playBus.gain.cancelScheduledValues(0);playBus.gain.setValueAtTime(0,ac.currentTime);playBus.disconnect();}catch(e){}playBus=null;}
+    timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".nt.on").forEach(e=>e.classList.remove("on"));
+    schedule(pos,0.1,playLat,playEnd);
+  }
+  // one speed for the whole page: the slider, the Slower/Faster buttons and full screen all stay in step
+  function setBpm(v){
+    v=Math.max(40,Math.min(500,Math.round(+v)||96));
+    $("bpm").value=v;$("bpmOut").textContent=v;$("fsBpm").textContent=v;
+    if(playing&&playEnd) restartAtNewSpeed();
+  }
+  $("bpm").addEventListener("input",e=>setBpm(e.target.value));
+  // bigger steps at high speeds, so getting to the top does not take dozens of taps
+  const stepBpm=d=>{const v=+$("bpm").value;setBpm(v+(v>=200||(v+d)>200?d*2.5:d));};
+  $("slower").addEventListener("click",()=>stepBpm(-8));
+  $("faster").addEventListener("click",()=>stepBpm(8));
+  $("fsSlower").addEventListener("click",()=>stepBpm(-8));
+  $("fsFaster").addEventListener("click",()=>stepBpm(8));
 
   // ---- picture export: the same stave drawn on a canvas ----
   async function makePicture(){
@@ -1181,7 +1216,7 @@ body.fs-open{overflow:hidden}
   // show or hide Play in full screen (set on the main page, remembered in this browser)
   const fsPlayPref=store.get("cps.fsShowPlay");
   $("fsShowPlay").checked=fsPlayPref===null?true:!!fsPlayPref;
-  const applyFsPlay=()=>{$("fsPlay").hidden=!$("fsShowPlay").checked;};
+  const applyFsPlay=()=>{$("fsPlay").hidden=!$("fsShowPlay").checked;$("fsSpeed").hidden=!$("fsShowPlay").checked;};
   applyFsPlay();
   $("fsShowPlay").addEventListener("change",()=>{store.set("cps.fsShowPlay",$("fsShowPlay").checked);applyFsPlay();});
   $("fsBtn").addEventListener("click",openFs);
@@ -1543,7 +1578,7 @@ body.fs-open{overflow:hidden}
     tuneState={preset:p.name,shift:0,edited:false};
     stop();lis.idx=0;lis.heard=new Set();$("title").value=p.name;$("notes").value=p.notes;$("lh").value=p.lh||"";$("lyrics").value=p.lyrics;
     // each tune starts at its own speed (96 unless the tune says otherwise)
-    $("bpm").value=p.bpm||96;$("bpmOut").textContent=$("bpm").value;
+    setBpm(p.bpm||96);
     render();
   }
   sel.addEventListener("change",()=>{if(sel.value!=="")loadPreset(+sel.value);});
